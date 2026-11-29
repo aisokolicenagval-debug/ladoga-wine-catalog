@@ -455,6 +455,10 @@ a:focus-visible, #close-product:focus-visible {
   letter-spacing: -.026em;
   overflow-wrap: anywhere;
 }
+.web-product:focus-visible .web-product-name { color: var(--brand); }
+@media (hover: hover) {
+  .web-product-name:hover { color: var(--brand); }
+}
 .web-product-specs {
   margin: 10px 0 0;
   padding: 0;
