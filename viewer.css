@@ -345,45 +345,68 @@ a:focus-visible, #close-product:focus-visible {
   .responsive-intro > .original-artwork, .chapter > .original-artwork { display: none; }
   .mobile-intro, .mobile-chapter { display: block; }
 
-  .mobile-chapter { background: #fff; color: #000; }
-  .mobile-chapter-title {
+  .mobile-chapter {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    aspect-ratio: 630 / 1028;
+    background: #fff;
+    color: #000;
+  }
+  .mobile-chapter::before {
+    position: absolute;
+    z-index: 1;
+    inset: 20.6% 20% 32.8% 0;
+    background: #fff;
+    content: "";
+  }
+  .mobile-chapter-title, .mobile-chapter-copy {
+    position: absolute;
+    z-index: 3;
+    left: 7%;
     margin: 0;
-    padding: 44px 5.2% 64px;
-    font-size: clamp(34px, 10.5vw, 58px);
+  }
+  .mobile-chapter-title {
+    top: 27.5%;
+    width: 61%;
+    font-size: 8.2cqw;
     font-weight: 700;
     letter-spacing: -.03em;
-    line-height: 1;
-    text-wrap: balance;
+    line-height: .96;
   }
-  .mobile-chapter-title-short { padding-bottom: 50px; font-size: clamp(52px, 16vw, 64px); line-height: .98; }
-  .mobile-chapter-title-long { font-size: clamp(29px, 9vw, 55px); }
+  .mobile-chapter-title-short { font-size: 9.5cqw; }
+  .mobile-chapter-title-long { font-size: 7.6cqw; }
+  .mobile-chapter-copy {
+    top: 51%;
+    width: 46%;
+    font-size: max(12px, 3cqw);
+    font-weight: 500;
+    line-height: 1.42;
+  }
   .mobile-chapter-art {
-    position: relative;
-    height: min(87.18vw, 440px);
+    position: absolute;
+    inset: 0;
   }
   .mobile-chapter-background {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 64% center;
+  }
+  #slide-04 .mobile-chapter-background {
+    transform: scale(1.102);
   }
   .mobile-chapter-bottle {
     position: absolute;
-    right: 9%;
-    bottom: 4%;
+    z-index: 2;
+    top: 44%;
+    left: 80%;
     width: auto;
-    max-width: 91%;
-    height: calc(100% + clamp(32px, 11.35vw, 50px));
-    object-fit: contain;
-    object-position: right bottom;
+    height: 77%;
+    transform: translate(-50%, -50%);
   }
-  .mobile-chapter-copy {
-    margin: 0;
-    padding: 23px 5.2% 33px;
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.45;
-  }
+  #slide-21 .mobile-chapter-bottle { height: 67%; }
+  #slide-25 .mobile-chapter-bottle { height: 60%; }
+  #slide-40 .mobile-chapter-bottle { height: 42%; }
 
   .mobile-cover {
     background: linear-gradient(90deg, #2f0013, #20000c 50%, #160007);
